@@ -223,3 +223,169 @@
   max-height: none;
   overflow: visible;
 }
+
+/* =========================================================
+ * Typora GitHub Warm 风格适配（浅色 + 暗色）
+ * 保留 KaTeX 与 Mermaid Viewer 样式兼容
+ * ========================================================= */
+
+:root {
+  --warm-border: #e5ded3;
+  --warm-heading-border: #e6dfd5;
+  --warm-quote-bg: #f4efe6;
+  --warm-quote-border: #d4c8b8;
+  --warm-quote-text: #5a534a;
+  --warm-inline-code-bg: #efe9de;
+  --warm-inline-code-text: #8c3b2b;
+  --warm-code-bg: #f5f1ea;
+  --warm-code-border: #e5ded3;
+  --warm-table-header-bg: #f2ece1;
+  --warm-table-stripe-bg: #f7f3ec;
+  --warm-hr-color: #e3dcd0;
+  --warm-kbd-bg: #f7f3ec;
+}
+
+:root[data-user-color-scheme="dark"] {
+  --warm-border: #3a3630;
+  --warm-heading-border: #3a3630;
+  --warm-quote-bg: #2b2824;
+  --warm-quote-border: #595248;
+  --warm-quote-text: #b8b0a4;
+  --warm-inline-code-bg: #33302b;
+  --warm-inline-code-text: #e69f8c;
+  --warm-code-bg: #2b2824;
+  --warm-code-border: #3d3832;
+  --warm-table-header-bg: #2e2b26;
+  --warm-table-stripe-bg: #282521;
+  --warm-hr-color: #3a3630;
+  --warm-kbd-bg: #2e2b26;
+  --line-color: #3a3630;
+}
+
+.markdown-body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+.markdown-body p,
+.markdown-body ul,
+.markdown-body ol,
+.markdown-body blockquote,
+.markdown-body table {
+  margin-bottom: 1.05em;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1.5em;
+  margin-bottom: 0.7em;
+}
+
+.markdown-body h1,
+.markdown-body h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--warm-heading-border);
+}
+
+.markdown-body blockquote {
+  padding: 0.65em 1em;
+  color: var(--warm-quote-text);
+  background-color: var(--warm-quote-bg);
+  border-left: 4px solid var(--warm-quote-border);
+  border-radius: 0 6px 6px 0;
+}
+
+.markdown-body blockquote > :first-child {
+  margin-top: 0;
+}
+
+.markdown-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 行内代码，不影响代码块内的 code 与 Mermaid */
+.markdown-body :not(pre) > code {
+  padding: 0.16em 0.42em;
+  margin: 0 0.1em;
+  font-size: 87%;
+  color: var(--warm-inline-code-text);
+  background-color: var(--warm-inline-code-bg);
+  border-radius: 4px;
+}
+
+/* 代码块（排除 Mermaid 容器，保留 Mermaid Viewer 自适应样式） */
+.markdown-body pre:not(:has(.mermaid)),
+.markdown-body .highlight,
+.markdown-body .highlight pre,
+.markdown-body .highlight table,
+.markdown-body .highlight td {
+  background-color: var(--warm-code-bg) !important;
+}
+
+.markdown-body .highlight,
+.markdown-body pre:not(:has(.mermaid)) {
+  border: 1px solid var(--warm-code-border);
+  border-radius: 6px;
+}
+
+.markdown-body .highlight pre {
+  border: none;
+}
+
+/* 表格 */
+.markdown-body table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.markdown-body table th,
+.markdown-body table td {
+  border: 1px solid var(--warm-border);
+  padding: 0.5em 0.85em;
+}
+
+.markdown-body table thead tr,
+.markdown-body table th {
+  background-color: var(--warm-table-header-bg);
+  font-weight: 600;
+}
+
+.markdown-body table tr:nth-child(2n) {
+  background-color: var(--warm-table-stripe-bg);
+}
+
+/* 分割线与键盘按键 */
+.markdown-body hr {
+  height: 1px;
+  background-color: var(--warm-hr-color);
+  border: none;
+  margin: 1.8em 0;
+}
+
+.markdown-body kbd {
+  background-color: var(--warm-kbd-bg);
+  border: 1px solid var(--warm-border);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-size: 85%;
+}
+
+/* KaTeX 块级公式横向滚动防溢出 */
+.markdown-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35em 0;
+  margin: 1em 0;
+}
+
+/* 暗色模式下 Mermaid Viewer 缩放比例徽标微调 */
+:root[data-user-color-scheme="dark"] .mermaid-scale-display {
+  background: rgba(255, 255, 255, 0.08);
+}
