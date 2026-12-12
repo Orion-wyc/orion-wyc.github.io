@@ -1,0 +1,457 @@
+/* 文章页正文加宽，保留单侧目录栏 */
+
+@media (min-width: 992px) {
+  main > .container-fluid.nopadding-x > .row.nomargin-x {
+    max-width: min(96vw, 1680px);
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-content: center;
+  }
+
+  main > .container-fluid.nopadding-x > .row.nomargin-x > .side-col:not(:has(.sidebar)) {
+    display: none !important;
+  }
+
+  main > .container-fluid.nopadding-x > .row.nomargin-x > .side-col:has(.sidebar) {
+    flex: 0 0 280px;
+    max-width: 280px;
+  }
+
+  main > .container-fluid.nopadding-x > .row.nomargin-x:has(> .side-col .sidebar) > .col-lg-8.nopadding-x-md {
+    flex: 0 1 min(1180px, calc(100% - 280px));
+    max-width: min(1180px, calc(100% - 280px));
+  }
+
+  main > .container-fluid.nopadding-x > .row.nomargin-x:not(:has(> .side-col .sidebar)) > .col-lg-8.nopadding-x-md {
+    flex: 0 1 min(1240px, 100%);
+    max-width: min(1240px, 100%);
+  }
+
+  main #board-ctn.container {
+    max-width: 100% !important;
+  }
+
+  main .post-content.mx-auto {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+.post-content {
+  padding-left: clamp(1.25rem, 3vw, 2.5rem) !important;
+  padding-right: clamp(1.25rem, 3vw, 2.5rem) !important;
+}
+
+@media (max-width: 767px) {
+  .post-content {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
+
+/* Mermaid 图表查看器：工具栏 + 交互功能 */
+
+.mermaid-viewer-wrapper {
+  position: relative;
+  margin: 0.5rem 0;
+}
+
+.mermaid-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: var(--board-bg-color, #fff);
+  border: 1px solid var(--line-color, #e1e4e8);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  flex-wrap: wrap;
+}
+
+.mermaid-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line-color, #e1e4e8);
+  border-radius: 4px;
+  background: var(--board-bg-color, #fff);
+  color: var(--text-color, #24292e);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+  font-family: inherit;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mermaid-toolbar-btn:hover {
+  background: var(--post-link-color, #0366d6);
+  color: #fff;
+  border-color: var(--post-link-color, #0366d6);
+}
+
+.mermaid-toolbar-btn:active {
+  transform: scale(0.95);
+}
+
+.mermaid-scale-display {
+  margin-left: auto;
+  min-width: 52px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--sec-text-color, #6a737d);
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.markdown-body pre:has(.mermaid) {
+  padding: 0.75rem 0.5rem !important;
+  margin: 0 !important;
+  overflow-x: auto;
+  overflow-y: auto;
+  background-color: var(--board-bg-color, #fff) !important;
+  max-height: 600px;
+  border: 1px solid var(--line-color, #e1e4e8);
+  border-radius: 0 0 4px 4px;
+  cursor: grab;
+  position: relative;
+}
+
+.markdown-body pre.mermaid-dragging {
+  cursor: grabbing;
+}
+
+.markdown-body pre .mermaid {
+  display: inline-block;
+  min-width: 100%;
+  text-align: center;
+}
+
+.markdown-body pre .mermaid > svg {
+  min-width: max-content;
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  display: inline-block;
+  transition: width 0.15s ease, height 0.15s ease;
+}
+
+/* 复制成功提示 */
+.mermaid-copy-toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.mermaid-copy-toast.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* 响应式 */
+@media (max-width: 767px) {
+  .mermaid-toolbar {
+    padding: 4px 6px;
+    gap: 2px;
+  }
+  
+  .mermaid-toolbar-btn {
+    min-width: 24px;
+    height: 24px;
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  
+  .markdown-body pre:has(.mermaid) {
+    padding: 0.5rem 0.25rem !important;
+    max-height: 400px;
+  }
+}
+
+/* TOC 标题显示优化：支持长标题换行，避免折叠问题 */
+
+.toc-list-item {
+  padding: 0.1rem 0;
+  display: block;
+  overflow: visible;
+  text-overflow: unset;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.tocbot-link {
+  display: inline;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* 确保 TOC 容器有足够宽度显示长标题 */
+#toc-body {
+  min-width: 200px;
+  max-width: 100%;
+}
+
+/* TOC 折叠状态优化：确保展开状态正确显示 */
+.tocbot-is-collapsed {
+  max-height: 0;
+  overflow: hidden;
+}
+
+.tocbot-is-collapsible {
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+}
+
+/* TOC 非折叠状态：确保有足够高度 */
+.tocbot-is-collapsible:not(.tocbot-is-collapsed) {
+  max-height: none;
+  overflow: visible;
+}
+
+/* =========================================================
+ * Typora GitHub Warm 风格适配（浅色 + 暗色）
+ * 保留 KaTeX 与 Mermaid Viewer 样式兼容
+ * ========================================================= */
+
+:root {
+  --warm-border: #e5ded3;
+  --warm-heading-border: #e6dfd5;
+  --warm-quote-bg: #f4efe6;
+  --warm-quote-border: #d4c8b8;
+  --warm-quote-text: #5a534a;
+  --warm-inline-code-bg: #efe9de;
+  --warm-inline-code-text: #8c3b2b;
+  --warm-code-bg: #f5f1ea;
+  --warm-code-text: #2f2c28;
+  --warm-code-border: #e5ded3;
+  --warm-table-header-bg: #f2ece1;
+  --warm-table-stripe-bg: #f7f3ec;
+  --warm-hr-color: #e3dcd0;
+  --warm-kbd-bg: #f7f3ec;
+}
+
+:root[data-user-color-scheme="dark"] {
+  --warm-border: #3a3630;
+  --warm-heading-border: #3a3630;
+  --warm-quote-bg: #2b2824;
+  --warm-quote-border: #595248;
+  --warm-quote-text: #b8b0a4;
+  --warm-inline-code-bg: #33302b;
+  --warm-inline-code-text: #e69f8c;
+  --warm-code-bg: #2b2824;
+  --warm-code-text: #ded8ce;
+  --warm-code-border: #3d3832;
+  --warm-table-header-bg: #2e2b26;
+  --warm-table-stripe-bg: #282521;
+  --warm-hr-color: #3a3630;
+  --warm-kbd-bg: #2e2b26;
+  --line-color: #3a3630;
+}
+
+.markdown-body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+.markdown-body p,
+.markdown-body ul,
+.markdown-body ol,
+.markdown-body blockquote,
+.markdown-body table {
+  margin-bottom: 1.05em;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1.5em;
+  margin-bottom: 0.7em;
+}
+
+.markdown-body h1,
+.markdown-body h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--warm-heading-border);
+}
+
+.markdown-body blockquote {
+  padding: 0.65em 1em;
+  color: var(--warm-quote-text);
+  background-color: var(--warm-quote-bg);
+  border-left: 4px solid var(--warm-quote-border);
+  border-radius: 0 6px 6px 0;
+}
+
+.markdown-body blockquote > :first-child {
+  margin-top: 0;
+}
+
+.markdown-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 行内代码，不影响代码块内的 code 与 Mermaid */
+.markdown-body :not(pre) > code {
+  padding: 0.16em 0.42em;
+  margin: 0 0.1em;
+  font-size: 87%;
+  color: var(--warm-inline-code-text);
+  background-color: var(--warm-inline-code-bg);
+  border-radius: 4px;
+}
+
+/* 代码块（排除 Mermaid 容器，保留 Mermaid Viewer 自适应样式） */
+.markdown-body pre:not(:has(.mermaid)),
+.markdown-body .highlight,
+.markdown-body .highlight pre,
+.markdown-body .highlight table,
+.markdown-body .highlight td,
+.markdown-body .highlight code.hljs,
+.markdown-body pre:not(:has(.mermaid)) code.hljs {
+  background-color: var(--warm-code-bg) !important;
+}
+
+.markdown-body .highlight code.hljs,
+.markdown-body pre:not(:has(.mermaid)) code.hljs {
+  color: var(--warm-code-text);
+  background: transparent !important;
+}
+
+.markdown-body .highlight,
+.markdown-body pre:not(:has(.mermaid)) {
+  border: 1px solid var(--warm-code-border);
+  border-radius: 6px;
+}
+
+.markdown-body .highlight pre,
+.markdown-body .highlight table,
+.markdown-body .highlight table td,
+.markdown-body .highlight table tr {
+  border: none !important;
+  background-color: transparent !important;
+}
+
+/* 表格（排除代码块内的行号/代码布局表格） */
+.markdown-body table:not(.highlight table) {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.markdown-body table:not(.highlight table) th,
+.markdown-body table:not(.highlight table) td {
+  border: 1px solid var(--warm-border);
+  padding: 0.5em 0.85em;
+}
+
+.markdown-body table:not(.highlight table) thead tr,
+.markdown-body table:not(.highlight table) th {
+  background-color: var(--warm-table-header-bg);
+  font-weight: 600;
+}
+
+.markdown-body table:not(.highlight table) tr:nth-child(2n) {
+  background-color: var(--warm-table-stripe-bg);
+}
+
+/* 分割线与键盘按键 */
+.markdown-body hr {
+  height: 1px;
+  background-color: var(--warm-hr-color);
+  border: none;
+  margin: 1.8em 0;
+}
+
+.markdown-body kbd {
+  background-color: var(--warm-kbd-bg);
+  border: 1px solid var(--warm-border);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-size: 85%;
+}
+
+/* KaTeX 块级公式横向滚动防溢出 */
+.markdown-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35em 0;
+  margin: 1em 0;
+}
+
+/* 暗色模式下 Mermaid Viewer 缩放比例徽标微调 */
+:root[data-user-color-scheme="dark"] .mermaid-scale-display {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* 暗色模式下修复 Mermaid SVG 透明画布上的文字与连线对比度 */
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg text.messageText,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg text.loopText,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg text.labelText,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg text.loopText > tspan,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg text.labelText > tspan {
+  fill: #e2dcd2 !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg line.messageLine0,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg line.messageLine1,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg path.messageLine0,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg path.messageLine1,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .flowchart-link,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgePath .path,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .transition,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .relation {
+  stroke: #b0a89c !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg line.actor-line,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .loopLine {
+  stroke: #78716a !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .labelBox {
+  fill: #33302b !important;
+  stroke: #78716a !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg #arrowhead path,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg #filled-head path,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg #crosshead path,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .marker,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .arrowheadPath {
+  fill: #b0a89c !important;
+  stroke: #b0a89c !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgeLabel,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgeLabel p,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgeLabel span {
+  color: #e2dcd2 !important;
+  fill: #e2dcd2 !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgeLabel .labelBkg,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgeLabel rect {
+  background-color: #24221f !important;
+  fill: #24221f !important;
+}
