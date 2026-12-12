@@ -403,3 +403,55 @@
 :root[data-user-color-scheme="dark"] .mermaid-scale-display {
   background: rgba(255, 255, 255, 0.08);
 }
+
+/* 暗色模式下修复 Mermaid SVG 透明画布上的文字与连线对比度 */
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg text.messageText,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg text.loopText,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg text.labelText,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg text.loopText > tspan,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg text.labelText > tspan {
+  fill: #e2dcd2 !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg line.messageLine0,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg line.messageLine1,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg path.messageLine0,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg path.messageLine1,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .flowchart-link,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgePath .path,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .transition,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .relation {
+  stroke: #b0a89c !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg line.actor-line,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .loopLine {
+  stroke: #78716a !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .labelBox {
+  fill: #33302b !important;
+  stroke: #78716a !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg #arrowhead path,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg #filled-head path,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg #crosshead path,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .marker,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .arrowheadPath {
+  fill: #b0a89c !important;
+  stroke: #b0a89c !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgeLabel,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgeLabel p,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgeLabel span {
+  color: #e2dcd2 !important;
+  fill: #e2dcd2 !important;
+}
+
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgeLabel .labelBkg,
+:root[data-user-color-scheme="dark"] .markdown-body .mermaid svg .edgeLabel rect {
+  background-color: #24221f !important;
+  fill: #24221f !important;
+}
