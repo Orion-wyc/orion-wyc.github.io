@@ -238,6 +238,7 @@
   --warm-inline-code-bg: #efe9de;
   --warm-inline-code-text: #8c3b2b;
   --warm-code-bg: #f5f1ea;
+  --warm-code-text: #2f2c28;
   --warm-code-border: #e5ded3;
   --warm-table-header-bg: #f2ece1;
   --warm-table-stripe-bg: #f7f3ec;
@@ -254,6 +255,7 @@
   --warm-inline-code-bg: #33302b;
   --warm-inline-code-text: #e69f8c;
   --warm-code-bg: #2b2824;
+  --warm-code-text: #ded8ce;
   --warm-code-border: #3d3832;
   --warm-table-header-bg: #2e2b26;
   --warm-table-stripe-bg: #282521;
@@ -325,8 +327,16 @@
 .markdown-body .highlight,
 .markdown-body .highlight pre,
 .markdown-body .highlight table,
-.markdown-body .highlight td {
+.markdown-body .highlight td,
+.markdown-body .highlight code.hljs,
+.markdown-body pre:not(:has(.mermaid)) code.hljs {
   background-color: var(--warm-code-bg) !important;
+}
+
+.markdown-body .highlight code.hljs,
+.markdown-body pre:not(:has(.mermaid)) code.hljs {
+  color: var(--warm-code-text);
+  background: transparent !important;
 }
 
 .markdown-body .highlight,
@@ -335,29 +345,33 @@
   border-radius: 6px;
 }
 
-.markdown-body .highlight pre {
-  border: none;
+.markdown-body .highlight pre,
+.markdown-body .highlight table,
+.markdown-body .highlight table td,
+.markdown-body .highlight table tr {
+  border: none !important;
+  background-color: transparent !important;
 }
 
-/* 表格 */
-.markdown-body table {
+/* 表格（排除代码块内的行号/代码布局表格） */
+.markdown-body table:not(.highlight table) {
   border-collapse: collapse;
   border-spacing: 0;
 }
 
-.markdown-body table th,
-.markdown-body table td {
+.markdown-body table:not(.highlight table) th,
+.markdown-body table:not(.highlight table) td {
   border: 1px solid var(--warm-border);
   padding: 0.5em 0.85em;
 }
 
-.markdown-body table thead tr,
-.markdown-body table th {
+.markdown-body table:not(.highlight table) thead tr,
+.markdown-body table:not(.highlight table) th {
   background-color: var(--warm-table-header-bg);
   font-weight: 600;
 }
 
-.markdown-body table tr:nth-child(2n) {
+.markdown-body table:not(.highlight table) tr:nth-child(2n) {
   background-color: var(--warm-table-stripe-bg);
 }
 
